@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elektroshemy-avto-v4';
+const CACHE_NAME = 'elektroshemy-avto-v5';
 const ASSETS = [
   './',
   './index.html',
