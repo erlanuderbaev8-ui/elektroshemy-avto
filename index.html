@@ -196,34 +196,35 @@
       font-size: 13px;
     }
 
-    /* Quick tips */
-    .tips {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    /* Author credit */
+    .author-credit {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
     }
 
-    @media (min-width: 640px) {
-      .tips { grid-template-columns: repeat(3, 1fr); }
+    .author-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-text);
     }
 
-    .tip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+    .author-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
     }
 
-    .tip strong {
-      display: block;
-      margin-bottom: 2px;
-      font-size: 13px;
+    .author-phone:hover {
+      text-decoration: underline;
     }
-
-    .tip span { color: var(--muted); }
 
     /* Sticky Search + Tabs */
     .controls {
@@ -489,6 +490,10 @@
       <div class="header-top">
         <div>
           <h1>Схемы авто — справочник</h1>
+          <div class="author-credit">
+            <div class="author-name">от Автоэлектрика Удербаева Ерлана</div>
+            <a class="author-phone" href="tel:87082336073">📞87082336073</a>
+          </div>
           <p class="subtitle">Проверенные бесплатные базы электросхем, распиновок и предохранителей. Работает на iPhone и Android, поиск доступен даже без интернета.</p>
         </div>
         <button id="themeBtn" class="icon-btn" type="button" title="Сменить тему" aria-label="Сменить тему">🌙</button>
@@ -497,21 +502,6 @@
       <div class="header-actions">
         <button id="copyAllBtn" class="btn btn-primary btn-sm" type="button">Копировать весь список</button>
         <button id="favTipBtn" class="btn btn-secondary btn-sm" type="button">Как отметить свои ★</button>
-      </div>
-
-      <div class="tips">
-        <div class="tip">
-          <strong>На русском (основной)</strong>
-          <span>КолхоSники — VAG, Toyota, Kia/Hyundai, Mercedes, Opel, Ford и др.</span>
-        </div>
-        <div class="tip">
-          <strong>Без рекламы и входа</strong>
-          <span>CHARM (1982–2013) и LEMON (1960–2025) — на английском.</span>
-        </div>
-        <div class="tip">
-          <strong>Быстро у капота</strong>
-          <span>Fuse-box.info (предохранители) и приложение Carmin.</span>
-        </div>
       </div>
     </header>
 
