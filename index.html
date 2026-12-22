@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Схемы авто" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <title>Схемы авто — справочник автоэлектрика</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --ok-soft: #ecfdf5;
+      --ok-text: #047857;
+      --warn-soft: #fffbeb;
+      --warn-text: #b45309;
+      --purple-soft: #f5f3ff;
+      --purple-text: #6d28d9;
+      --star: #f59e0b;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-2: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #25334d;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-text: #ffffff;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --accent-text: #93c5fd;
+        --ok-soft: rgba(16, 185, 129, 0.16);
+        --ok-text: #6ee7b7;
+        --warn-soft: rgba(245, 158, 11, 0.16);
+        --warn-text: #fcd34d;
+        --purple-soft: rgba(139, 92, 246, 0.18);
+        --purple-text: #c4b5fd;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #25334d;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-text: #ffffff;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-text: #93c5fd;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --ok-text: #6ee7b7;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-text: #fcd34d;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --purple-text: #c4b5fd;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    body {
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    /* Quick tips */
+    .tips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .tips { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .tip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .tip span { color: var(--muted); }
+
+    /* Sticky Search + Tabs */
+    .controls {
+      position: sticky;
+      top: max(6px, env(safe-area-inset-top));
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 12px;
+      /* 16px prevents iOS Safari auto-zoom on focus */
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search:focus { border-color: var(--primary); }
+
+    .count {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .b-ok { background: var(--ok-soft); color: var(--ok-text); }
+    .b-accent { background: var(--accent-soft); color: var(--accent-text); }
+    .b-warn { background: var(--warn-soft); color: var(--warn-text); }
+    .b-purple { background: var(--purple-soft); color: var(--purple-text); }
+    .b-neutral { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .card h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .star-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .star-btn.fav {
+      color: var(--star);
+      border-color: var(--star);
+      background: var(--warn-soft);
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .details {
+      margin: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    @media (min-width: 460px) {
+      .detail-row { flex-direction: row; gap: 8px; }
+      .detail-row dt { width: 78px; flex-shrink: 0; }
+    }
+
+    .details dt {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .details dd {
+      margin: 0;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-actions .open-main { flex: 1; min-width: 150px; }
+
+    /* Empty */
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-card strong { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1>Схемы авто — справочник</h1>
+          <p class="subtitle">Проверенные бесплатные базы электросхем, распиновок и предохранителей. Работает на iPhone и Android, поиск доступен даже без интернета.</p>
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="copyAllBtn" class="btn btn-primary btn-sm" type="button">Копировать весь список</button>
+        <button id="favTipBtn" class="btn btn-secondary btn-sm" type="button">Как отметить свои ★</button>
+      </div>
+
+      <div class="tips">
+        <div class="tip">
+          <strong>На русском (основной)</strong>
+          <span>КолхоSники — VAG, Toyota, Kia/Hyundai, Mercedes, Opel, Ford и др.</span>
+        </div>
+        <div class="tip">
+          <strong>Без рекламы и входа</strong>
+          <span>CHARM (1982–2013) и LEMON (1960–2025) — на английском.</span>
+        </div>
+        <div class="tip">
+          <strong>Быстро у капота</strong>
+          <span>Fuse-box.info (предохранители) и приложение Carmin.</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Поиск и фильтры">
+      <div class="search-row">
+        <input id="searchInput" class="search" type="search" placeholder="Поиск: Toyota, VAG, BMW, преды, 2025..." autocomplete="off" />
+        <span id="countLabel" class="count">10</span>
+      </div>
+      <div id="tabs" class="tabs" role="tablist">
+        <button type="button" class="tab active" data-filter="all">Все</button>
+        <button type="button" class="tab" data-filter="fav">Избранные ★</button>
+        <button type="button" class="tab" data-filter="universal">Универсальные</button>
+        <button type="button" class="tab" data-filter="fuses">Предохранители</button>
+        <button type="button" class="tab" data-filter="brand">По марке</button>
+        <button type="button" class="tab" data-filter="ru-simple">Простые RU</button>
+        <button type="button" class="tab" data-filter="mobile">На телефон</button>
+        <button type="button" class="tab" data-filter="ru-lang">На русском</button>
+      </div>
+    </section>
+
+    <main id="grid" class="grid"></main>
+    <div id="empty" class="empty hidden">Ничего не найдено. Очисти поиск или переключи фильтр на «Все».</div>
+
+    <footer class="footer-card">
+      <div><strong>Как сохранить как приложение:</strong><br/>• <strong>iPhone (Safari):</strong> «Поделиться» → «На экран „Домой“».<br/>• <strong>Android (Chrome):</strong> меню <strong>⋮</strong> → «Добавить на гл. экран».</div>
+      <div><strong>Совет:</strong> нажми звёздочку ★ на самых нужных сайтах (например, КолхоSники, Fuse-box.info, LEMON, Carmin) — они закрепятся сверху и во вкладке «Избранные ★».</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SITES = [
+      {
+        id: 'kolhosniki',
+        name: 'КолхоSники',
+        url: 'https://ru.kolhosniki.ru/',
+        btnLabel: 'Открыть ru.kolhosniki.ru',
+        category: 'universal',
+        categoryLabel: 'Универсальная база',
+        badgeClass: 'b-ok',
+        lang: 'RU',
+        hasRu: true,
+        access: 'Бесплатно с рекламой. Часть разделов (ELSA Classic) требует бесплатной регистрации. Отключение рекламы платное (700 ₽/мес или 2500 ₽/год).',
+        years: 'Зависит от базы (до 2024–2026)',
+        bestFor: 'Главный русскоязычный сборник оригинальных дилерских баз электросхем и ремонта онлайн.',
+        brands: 'VAG (ELSA Classic), Toyota/Lexus (EWD 2004–2024), Kia/Hyundai (GDS Wiring до 2024, мануалы 2016/2026), Mitsubishi TIS (2024), Nissan TIS (2024), Land Rover/Jaguar TIS (2026), Opel TIS 2000 (до 2009), Ford TIS (до 2011), Mercedes WIS, Peugeot Sedre (2015), Porsche Poses (2009), FCA Wireless (2023), Alldata, Mitchell onDemand.',
+        shortPurpose: 'Дилерские базы VAG, Toyota, Kia/Hyundai, Mercedes, Opel, Ford и др.',
+        keywords: 'vag audi vw skoda seat toyota lexus kia hyundai mercedes wis opel ford mitsubishi nissan peugeot porsche land rover jaguar alldata mitchell elsa ewd gds tis дилерские'
+      },
+      {
+        id: 'charm',
+        name: 'Operation CHARM',
+        url: 'https://charm.li/',
+        btnLabel: 'Открыть charm.li',
+        category: 'universal',
+        categoryLabel: 'Универсальная база',
+        badgeClass: 'b-accent',
+        lang: 'EN',
+        hasRu: false,
+        access: 'Полностью бесплатно, без регистрации и без рекламы.',
+        years: '1982–2013 гг.',
+        bestFor: 'Огромный архив чистых заводских мануалов и электросхем для возрастных автомобилей.',
+        brands: '50+ марок, 50 000+ моделей (рынок США и Канады): Honda, Toyota, Ford, Chevrolet, Dodge, Nissan, Mazda, BMW, Mercedes, VW и др.',
+        shortPurpose: 'Чистые заводские схемы 1982–2013 гг. без регистрации и рекламы',
+        keywords: 'usa canada 1982 2013 honda toyota ford chevrolet dodge nissan mazda bmw mercedes vw audi old мануалы'
+      },
+      {
+        id: 'lemon',
+        name: 'LEMON Manuals',
+        url: 'https://lemon-manuals.la/',
+        btnLabel: 'Открыть lemon-manuals.la',
+        mirrorUrl: 'https://lemon-manuals.org.ua/',
+        mirrorLabel: 'Зеркало (.org.ua)',
+        category: 'universal',
+        categoryLabel: 'Универсальная база',
+        badgeClass: 'b-accent',
+        lang: 'EN',
+        hasRu: false,
+        access: 'Полностью бесплатно, без регистрации и рекламы. Иногда бывают сбои сервера — тогда пробуй зеркало, Firefox или смену DNS.',
+        years: '1960–2025 гг.',
+        bestFor: 'Современный «наследник» Operation CHARM со свежими схемами вплоть до 2025 года.',
+        brands: '~10 000 моделей рынка США/Канады (база CHARM + свежие авто, включая Tesla, Rivian, Genesis, Toyota, Ford, VW и др.).',
+        shortPurpose: 'Свежие схемы 1960–2025 гг. (наследник CHARM)',
+        keywords: '2025 2024 2023 2020 1960 свежие современные tesla rivian genesis usa canada mirror зеркало'
+      },
+      {
+        id: 'fusebox',
+        name: 'Fuse-box.info',
+        url: 'https://fuse-box.info/',
+        btnLabel: 'Открыть fuse-box.info',
+        category: 'fuses',
+        categoryLabel: 'Предохранители и реле',
+        badgeClass: 'b-warn',
+        lang: 'EN',
+        hasRu: false,
+        access: 'Бесплатно, без регистрации.',
+        years: 'Разные годы',
+        bestFor: 'Когда нужно за 10 секунд найти блок предохранителей и понять, какой пред или реле за что отвечает.',
+        brands: 'Большинство популярных марок: блоки в салоне, под капотом и в багажнике с таблицей расшифровки.',
+        shortPurpose: 'Схемы и расшифровки блоков предохранителей и реле',
+        keywords: 'преды предохранители реле fuse box relay салон капот багажник'
+      },
+      {
+        id: 'startmycar',
+        name: 'StartMyCar',
+        url: 'https://www.startmycar.com/',
+        btnLabel: 'Открыть startmycar.com',
+        category: 'fuses',
+        categoryLabel: 'Предохранители и реле',
+        badgeClass: 'b-warn',
+        lang: 'EN',
+        hasRu: false,
+        access: 'Бесплатно, без регистрации.',
+        years: 'Разные годы',
+        bestFor: 'Наглядные схемы предохранителей, руководства и отдельные схемы проводки по популярным моделям.',
+        brands: 'Ford, Chevrolet, Nissan, Honda, Toyota, Volkswagen и другие массовые марки.',
+        shortPurpose: 'Предохранители, мануалы и отдельные схемы проводки',
+        keywords: 'преды предохранители fuse box ford chevrolet nissan honda toyota vw'
+      },
+      {
+        id: 'bmwteka',
+        name: 'BMWTeka',
+        url: 'https://bmwteka.com/',
+        btnLabel: 'Открыть bmwteka.com',
+        category: 'brand',
+        categoryLabel: 'По марке (BMW)',
+        badgeClass: 'b-purple',
+        lang: 'RU / EN / DE',
+        hasRu: true,
+        access: 'Бесплатно и без рекламы. Доступ открывается после бесплатной регистрации.',
+        years: 'По кузовам BMW',
+        bestFor: 'Удобная онлайн-база заводской документации BMW с деревом узлов и поиском.',
+        brands: 'BMW — оригинальные инструкции по ремонту (BMW TIS) и электросхемы (BMW WDS).',
+        shortPurpose: 'Оригинальные BMW TIS и электросхемы WDS онлайн',
+        keywords: 'bmw бмв mini wds tis кузова'
+      },
+      {
+        id: 'carmin',
+        name: 'Carmin (приложение)',
+        url: 'https://play.google.com/store/apps/details?id=com.min.car',
+        btnLabel: 'Android (Google Play)',
+        mirrorUrl: 'https://apps.apple.com/us/app/carmin/id1527982107',
+        mirrorLabel: 'iPhone (App Store)',
+        category: 'mobile',
+        categoryLabel: 'На телефон',
+        badgeClass: 'b-purple',
+        lang: 'EN (схемы)',
+        hasRu: false,
+        access: 'Бесплатно (есть реклама и покупки внутри). Ставится прямо на смартфон.',
+        years: 'Разные годы',
+        bestFor: 'Карманный справочник автоэлектрика: схемы и распиновки прямо в телефоне у капота.',
+        brands: 'Большинство популярных марок и моделей автомобилей.',
+        shortPurpose: 'Приложение со схемами и распиновками для Android и iPhone',
+        keywords: 'телефон андроид ios iphone android приложение app распиновки'
+      },
+      {
+        id: 'shemicar',
+        name: 'Shemicar',
+        url: 'https://shemicar.ru/',
+        btnLabel: 'Открыть shemicar.ru',
+        category: 'ru-simple',
+        categoryLabel: 'Простой RU-каталог',
+        badgeClass: 'b-neutral',
+        lang: 'RU',
+        hasRu: true,
+        access: 'Бесплатно, открытый каталог.',
+        years: 'Старые и массовые авто',
+        bestFor: 'Простые цветные схемы на русском без сложных дилерских интерфейсов.',
+        brands: 'Отечественные и популярные зарубежные авто (ВАЗ, Renault, Chevrolet и др.).',
+        shortPurpose: 'Простой каталог цветных схем на русском',
+        keywords: 'ваз газ лада renault chevrolet русский отечественные'
+      },
+      {
+        id: 'ashema',
+        name: 'A-shema',
+        url: 'https://a-shema.ru/',
+        btnLabel: 'Открыть a-shema.ru',
+        category: 'ru-simple',
+        categoryLabel: 'Простой RU-каталог',
+        badgeClass: 'b-neutral',
+        lang: 'RU',
+        hasRu: true,
+        access: 'Бесплатно, можно скачивать схемы картинками.',
+        years: 'Старые и массовые авто',
+        bestFor: 'Подборка схем электрооборудования из открытых источников на русском.',
+        brands: 'Популярные отечественные и зарубежные модели.',
+        shortPurpose: 'Каталог схем на русском с бесплатным скачиванием',
+        keywords: 'скачать русский ваз отечественные популярные'
+      },
+      {
+        id: 'automn',
+        name: 'Automn.ru',
+        url: 'http://automn.ru/',
+        btnLabel: 'Открыть automn.ru',
+        category: 'ru-simple',
+        categoryLabel: 'Простой RU-каталог',
+        badgeClass: 'b-neutral',
+        lang: 'RU',
+        hasRu: true,
+        access: 'Бесплатно. Старый сайт (HTTP без HTTPS — браузер может предупреждать).',
+        years: '1990–2000-е гг.',
+        bestFor: 'Архивные русскоязычные руководства по ремонту старых иномарок с фото и схемами.',
+        brands: 'Audi, BMW, Chevrolet, Citroen, Daewoo, Ford, Honda, Jeep и др.',
+        shortPurpose: 'Архивные русские руководства по старым иномаркам',
+        keywords: 'мануал руководство фото старые audi bmw chevrolet citroen daewoo ford honda jeep'
+      }
+    ];
+
+    const FAV_KEY = 'auto_wiring_favs_v1';
+    const THEME_KEY = 'auto_wiring_theme_v1';
+
+    let favs = [];
+    try {
+      favs = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      if (!Array.isArray(favs)) favs = [];
+    } catch { favs = []; }
+
+    let filter = 'all';
+    let query = '';
+    let toastTimer = null;
+
+    const gridEl = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+    const countEl = document.getElementById('countLabel');
+    const searchEl = document.getElementById('searchInput');
+    const toastEl = document.getElementById('toast');
+    const themeBtn = document.getElementById('themeBtn');
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch {
+        showToast('Скопируйте ссылку вручную');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function saveFavs() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch {}
+    }
+
+    function toggleFav(id) {
+      if (favs.includes(id)) {
+        favs = favs.filter(x => x !== id);
+        showToast('Убрано из избранного');
+      } else {
+        favs.push(id);
+        showToast('Добавлено в избранное ★');
+      }
+      saveFavs();
+      render();
+    }
+
+    function getItems() {
+      const q = query.trim().toLowerCase();
+      return SITES
+        .filter(s => {
+          const okFilter =
+            filter === 'all' ||
+            (filter === 'fav' ? favs.includes(s.id) :
+            filter === 'ru-lang' ? s.hasRu :
+            s.category === filter);
+          if (!okFilter) return false;
+          if (!q) return true;
+          return [s.name, s.categoryLabel, s.lang, s.bestFor, s.brands, s.years, s.access, s.keywords]
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        })
+        .sort((a, b) => {
+          const af = favs.includes(a.id) ? 1 : 0;
+          const bf = favs.includes(b.id) ? 1 : 0;
+          return bf - af;
+        });
+    }
+
+    function render() {
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+
+      const items = getItems();
+      countEl.textContent = `${items.length} из ${SITES.length}`;
+
+      if (!items.length) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = filter === 'fav'
+          ? 'В избранном пока пусто. Нажми ★ на нужных сайтах, чтобы закрепить их сверху.'
+          : 'Ничего не найдено. Очисти поиск или переключи фильтр на «Все».';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = items.map(s => {
+        const isFav = favs.includes(s.id);
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="badges">
+                  <span class="badge ${esc(s.badgeClass)}">${esc(s.categoryLabel)}</span>
+                  <span class="badge b-neutral">${esc(s.lang)}</span>
+                </div>
+                <h2>${esc(s.name)}</h2>
+              </div>
+              <button type="button" class="star-btn ${isFav ? 'fav' : ''}" data-fav="${esc(s.id)}" aria-label="${isFav ? 'Убрать из избранного' : 'В избранное'}" title="В избранное">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+
+            <p class="desc">${esc(s.bestFor)}</p>
+
+            <dl class="details">
+              <div class="detail-row">
+                <dt>Марки:</dt>
+                <dd>${esc(s.brands)}</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Годы:</dt>
+                <dd>${esc(s.years)}</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Доступ:</dt>
+                <dd>${esc(s.access)}</dd>
+              </div>
+            </dl>
+
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm open-main" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+                ${esc(s.btnLabel)}
+              </a>
+              ${s.mirrorUrl ? `
+                <a class="btn btn-secondary btn-sm" href="${esc(s.mirrorUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${esc(s.mirrorLabel)}
+                </a>
+              ` : ''}
+              <button type="button" class="btn btn-secondary btn-sm" data-copy="${esc(s.url)}" data-name="${esc(s.name)}">
+                Копировать
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.addEventListener('click', () => toggleFav(btn.dataset.fav));
+      });
+      gridEl.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, `Скопирована ссылка: ${btn.dataset.name}`));
+      });
+    }
+
+    function applyTheme(t) {
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const isDark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch {}
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const currentDark = document.documentElement.getAttribute('data-theme')
+        ? document.documentElement.getAttribute('data-theme') === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const next = currentDark ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyTheme(next);
+    });
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchEl.addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById('copyAllBtn').addEventListener('click', () => {
+      const lines = ['БАЗЫ ЭЛЕКТРОСХЕМ ДЛЯ АВТОЭЛЕКТРИКА', ''];
+      SITES.forEach((s, i) => {
+        lines.push(`${i + 1}. ${s.name} [${s.lang}] — ${s.shortPurpose}`);
+        lines.push(`   ${s.url}`);
+        if (s.mirrorUrl) lines.push(`   Доп.: ${s.mirrorUrl}`);
+        lines.push('');
+      });
+      copyText(lines.join('\n').trim(), 'Весь список скопирован');
+    });
+
+    document.getElementById('favTipBtn').addEventListener('click', () => {
+      showToast('Нажми ☆ на карточке — сайт закрепится сверху');
+    });
+
+    render();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
